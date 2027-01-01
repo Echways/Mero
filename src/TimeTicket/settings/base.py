@@ -118,3 +118,4 @@ LOGGING = {
         "level": env("LOG_LEVEL", default="INFO"),
     },
 }
+USE_ACCEL_REDIRECT = env.bool("USE_ACCEL_REDIRECT", default=False)

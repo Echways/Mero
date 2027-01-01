@@ -19,6 +19,7 @@ services:
       dockerfile: deploy/Dockerfile
     environment:
       DJANGO_ENV: prod
+      USE_ACCEL_REDIRECT: "True"
       DATABASE_URL: postgres://mero:${POSTGRES_PASSWORD:?required}@db:5432/mero
       SECRET_KEY: ${SECRET_KEY:?required}
       DEBUG: "False"

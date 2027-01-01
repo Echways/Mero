@@ -1,3 +1,44 @@
-@import url("base.css");
-@import url("components.css");
-@import url("pages.css");
+:root {
+    --accent: #4741b8;
+    --ink: #202039;
+    --line: #d6d7e5;
+    font: 1rem/1.5 system-ui, sans-serif;
+    color: var(--ink);
+    background: #f5f6fb;
+}
+* { box-sizing: border-box; }
+body, form { margin: 0; }
+header { background: var(--accent); }
+main, header nav { width: min(1120px, 92%); margin: auto; }
+main { padding-block: 2rem 5rem; overflow-wrap: anywhere; }
+nav, .brand { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+nav { padding-block: .8rem; }
+.brand { margin-right: auto; font-size: 1.4rem; font-weight: 750; gap: .4rem; }
+header a, header button { color: white; text-decoration: none; }
+header button { padding: .3rem; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration: underline; }
+h1, h2 { line-height: 1.2; margin: 0 0 1rem; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.03em; }
+h2 { font-size: 1.35rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.2rem; align-items: start; }
+article, .notice {
+    background: white;
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: 1rem;
+    border: 1px solid var(--line);
+    min-width: 0;
+}
+article img, video { width: 100%; max-height: 24rem; object-fit: contain; border-radius: .6rem; }
+.avatar { width: 4rem; }
+time { display: block; margin-bottom: .65rem; color: #56576f; }
+.panel { max-width: 34rem; margin: auto; }
+.panel form > div { margin-block: 1rem; }
+label { font-weight: 600; }
+input, select, button, .button { font: inherit; border-radius: .5rem; padding: .7rem 1rem; }
+input, select { display: block; width: 100%; border: 1px solid #87889e; margin-top: .3rem; background: white; color: inherit; }
+button, .button { display: inline-block; cursor: pointer; background: var(--accent); color: white; border: 0; text-decoration: none; }
+button:hover, .button:hover { background: #312e84; }
+.helptext { font-size: .9rem; color: #53546c; }
+.errorlist { color: #a71c36; padding-left: 1.2rem; }
+.notice { border-left: .35rem solid var(--accent); }

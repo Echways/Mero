@@ -1,18 +1,11 @@
-{% extends 'base.html' %}
-
+{% extends "base.html" %}
 {% block content %}
-
-<div class="container">
-            <div class="carousel">
-            </div>
-            <div class="eventcontainer">
-                <div class="eventinner">
-                    {% for event in events %}
-                        {% include "partials/event_card.html" with event=event counter=forloop.counter %}
-                    {% empty %}
-                    <div>Событий пока нет.</div>
-                    {% endfor %}
-                </div>
-        </div>
-</div>
-{% endblock content %}
+<h1>{% block heading %}Афиша{% endblock %}</h1>
+<section class="grid">
+    {% for event in events %}
+        {% include "partials/event_card.html" %}
+    {% empty %}
+        <p>{% block empty %}Пока нет открытых событий.{% endblock %}</p>
+    {% endfor %}
+</section>
+{% endblock %}

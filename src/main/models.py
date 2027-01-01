@@ -49,7 +49,7 @@ class Event(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
-        ordering = ["starts_at"]
+        ordering = ["starts_at", "pk"]
         constraints = [
             models.CheckConstraint(
                 condition=Q(min_age__gte=0),
@@ -101,6 +101,10 @@ class EventVideo(models.Model):
 
 
 class EventRegistration(models.Model):
+    user = models.ForeignKey(
+        "NewUser", on_delete=models.SET_NULL, null=True, blank=True, editable=False
+    )
+
     class TicketType(models.IntegerChoices):
         STANDARD = 1, "Билет 'Standard'"
         DINNER = 2, "Билет с обедом"
@@ -115,14 +119,15 @@ class EventRegistration(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ["-created_at"]
+        ordering = ["-created_at", "-pk"]
 
     def __str__(self) -> str:
         return f"{self.last_name} {self.first_name} — {self.event.title}"
 
 
 class NewUser(AbstractUser):
-    email = models.EmailField("Email", unique=True, blank=True, null=True)
+    # Existing administrator accounts can have NULL email, unlike AbstractUser.
+    email = models.EmailField("Email", unique=True, blank=True, null=True)  # type: ignore[assignment]
     mobile_phone = models.CharField("Номер телефона", max_length=16, blank=True)
     middle_name = models.CharField("Отчество", max_length=100, blank=True)
 
