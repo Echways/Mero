@@ -1,0 +1,10 @@
+*
+!pyproject.toml
+!uv.lock
+!deploy/scripts/
+!src/
+**/__pycache__/
+**/.env*
+**/*.sqlite3
+src/media/
+src/staticfiles/

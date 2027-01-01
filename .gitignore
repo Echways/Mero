@@ -33,3 +33,8 @@ Thumbs.db
 
 # Data/exports
 *.csv
+src/media/
+src/staticfiles/
+*.sqlite3
+.env.*
+!.env.example

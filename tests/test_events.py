@@ -3,8 +3,8 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from .forms import EventRegistrationForm
-from .models import Event
+from main.forms import EventRegistrationForm
+from main.models import Event
 
 
 class EventViewsTest(TestCase):

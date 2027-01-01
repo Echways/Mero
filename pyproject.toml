@@ -1,7 +1,8 @@
 [project]
 name = "mero"
 version = "0.1.0"
-requires-python = ">=3.12"
+requires-python = ">=3.15"
+dependencies = ["Django==6.1.4", "Pillow==13.0.0", "gunicorn==27.0.1", "django-environ==0.14.0", "psycopg[binary]==3.3.11"]
 
 [tool.black]
 line-length = 100
@@ -18,12 +19,24 @@ known-first-party = ["main", "TimeTicket"]
 
 [tool.pytest.ini_options]
 python_files = ["test_*.py", "*_test.py", "tests.py"]
-pythonpath = ["TimeTicket"]
+pythonpath = ["src", "tests"]
+required_plugins = ["pytest-django"]
+DJANGO_SETTINGS_MODULE = "test_settings"
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.15"
 plugins = ["mypy_django_plugin.main"]
 ignore_missing_imports = true
 
 [tool.django-stubs]
 django_settings_module = "TimeTicket.settings"
+
+[dependency-groups]
+dev = [
+    "black==26.12.0",
+    "ruff==0.17.8",
+    "mypy==2.5.0",
+    "pytest==9.2.0",
+    "pytest-django==4.14.0",
+    "django-stubs==6.1.4",
+]
