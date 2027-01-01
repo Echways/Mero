@@ -1,7 +1,8 @@
-PYTHON ?= python3
-MANAGE := $(PYTHON) TimeTicket/manage.py
+MANAGE := uv run --locked python src/manage.py
+DEV := LOCAL_UID=$(shell id -u) LOCAL_GID=$(shell id -g) docker compose --project-directory . -p mero -f deploy/compose.yml
+PROD := docker compose --project-directory . -p mero-prod -f deploy/compose.prod.yml
 
-.PHONY: help venv install install-dev makemigrations migrate run test lint format check clean
+.PHONY: help install install-dev makemigrations migrate run test lint format check clean
 .PHONY: docker-up docker-down docker-build docker-logs docker-makemigrations docker-migrate docker-shell
 .PHONY: docker-prod-up docker-prod-down docker-reset
 
@@ -17,18 +18,18 @@ help:
 	@echo "  format            Run black"
 	@echo "  check             Run lint + tests"
 	@echo "  docker-up         Start docker compose"
-	@echo "  docker-down       Stop docker compose and remove volumes"
+	@echo "  docker-down       Stop docker compose"
 	@echo "  docker-makemigrations  Create migrations inside web container"
 	@echo "  docker-migrate    Apply migrations inside web container"
 	@echo "  docker-prod-up    Start production compose"
-	@echo "  docker-prod-down  Stop production compose and remove volumes"
+	@echo "  docker-prod-down  Stop production compose"
 	@echo "  docker-reset      Reset dev compose volumes"
 
 install:
-	pip install -r requirements.txt
+	uv sync --locked --no-dev
 
 install-dev:
-	pip install -r requirements-dev.txt
+	uv sync --locked
 
 makemigrations:
 	$(MANAGE) makemigrations
@@ -37,50 +38,51 @@ migrate:
 	$(MANAGE) migrate
 
 run:
-	$(MANAGE) runserver 0.0.0.0:8000
+	$(MANAGE) runserver 127.0.0.1:8000
 
 test:
-	pytest
+	uv run --locked pytest
 
 lint:
-	ruff check .
+	uv run --locked ruff check .
 
 format:
-	black .
+	uv run --locked black .
 
 check: lint test
 
 clean:
-	find . -name "__pycache__" -type d -prune -exec rm -rf {} +
+	find src tests -name "__pycache__" -type d -prune -exec rm -rf {} +
 
 # Docker helpers
 
 docker-up:
-	docker compose up --build
+	$(DEV) up --build
 
 docker-down:
-	docker compose down -v
+	$(DEV) down
 
 docker-build:
-	docker compose build
+	$(DEV) build
 
 docker-logs:
-	docker compose logs -f
+	$(DEV) logs -f
 
 docker-makemigrations:
-	docker compose run --rm web python TimeTicket/manage.py makemigrations
+	$(DEV) run --rm web python manage.py makemigrations
 
 docker-migrate:
-	docker compose run --rm web python TimeTicket/manage.py migrate
+	$(DEV) run --rm web python manage.py migrate
 
 docker-shell:
-	docker compose exec web sh
+	$(DEV) exec web sh
 
 docker-prod-up:
-	docker compose -f docker-compose.prod.yml up --build
+	$(PROD) up --build
 
 docker-prod-down:
-	docker compose -f docker-compose.prod.yml down -v
+	$(PROD) down
 
 docker-reset:
-	docker compose down -v
+	@test "$(CONFIRM)" = "reset" || (echo "Requires CONFIRM=reset" && exit 1)
+	$(DEV) down -v

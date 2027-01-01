@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -22,29 +23,29 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
-          python-version: "3.12"
+          python-version: "3.15"
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements-dev.txt
+          python -m pip install uv==0.13.5
+          make install-dev
 
       - name: Lint
         run: |
-          ruff check .
+          make lint
 
       - name: Tests
         env:
-          PYTHONPATH: TimeTicket
           DJANGO_ENV: dev
           DATABASE_URL: postgres://mero:mero@localhost:5432/mero
           SECRET_KEY: ci-secret
           DEBUG: "False"
         run: |
-          python TimeTicket/manage.py migrate
-          pytest
+          make migrate
+          uv run --locked python src/manage.py makemigrations --check --dry-run
+          make test

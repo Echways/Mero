@@ -14,7 +14,10 @@ services:
       retries: 10
 
   web:
-    build: .
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
     environment:
       DJANGO_ENV: dev
       DATABASE_URL: postgres://mero:mero@db:5432/mero
@@ -22,15 +25,10 @@ services:
       DEBUG: "True"
       ALLOWED_HOSTS: localhost,127.0.0.1,0.0.0.0
       CSRF_TRUSTED_ORIGINS: http://localhost:8000
-      ENV_FILE: /app/.env
-      CREATE_SUPERUSER: "true"
-      SUPERUSER_USERNAME: admin
-      SUPERUSER_EMAIL: admin@example.com
-      SUPERUSER_PASSWORD: admin
     volumes:
-      - .:/app
+      - ./src:/app/src
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     depends_on:
       db:
         condition: service_healthy
