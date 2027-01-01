@@ -1,15 +1,4 @@
-{% extends 'base.html' %}
-
-{% block content %}
-<div class="container">
-    <div class="eventcontainer">
-        <div class="eventinner">
-            {% for event in events %}
-                {% include "partials/event_card.html" with event=event counter=forloop.counter %}
-            {% empty %}
-            <div>Событий пока нет.</div>
-            {% endfor %}
-        </div>
-    </div>
-</div>
-{% endblock content%}
+{% extends "index.html" %}
+{% block title %}Мои мероприятия{% endblock %}
+{% block heading %}Мои мероприятия{% endblock %}
+{% block empty %}Здесь появятся события, на которые вы зарегистрируетесь после входа. <a href="/">К афише</a>{% endblock %}

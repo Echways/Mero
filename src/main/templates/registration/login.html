@@ -1,34 +1,8 @@
-{% extends 'base.html' %}
-{% load static %}
-{% block title %}Login{% endblock %}
-
-{% block content %}
-
-<form method="post" action="{% url 'login' %}">
-{% csrf_token %}
-    {% include "partials/messages.html" %}
-    <div class="login">
-        <div class="container">
-            <div class="login-window">
-                <div class="login-logo-container">
-                    <div class="login-logo"><a href="{% url 'main' %}"><img src="{% static 'img/logo.svg' %}"></a></div>
-                    <div class="login-title">Авторизация</div>
-                </div>
-                <div class="login-inner">
-                  {% for i in form %}
-                <div class="login-input-container">
-                    <div class="login-question">{{ i.label_tag }}</div>
-                  {{ i }}
-                </div>
-                  {% endfor %}
-                    <div class="login-options">
-                            <input type="submit" value="Войти" class="login-button">
-                        <div class="sign-in-offer">Нет аккаунта? <a href="{% url 'signup' %}" class="sign-up-link">Зарегистрируйтесь!</a></div>
-                    </div>
-                    {% include "partials/form_errors.html" %}
-                    </div>
-                </div>
-            </div>
-    </div>
-</form>
+{% extends "form.html" %}
+{% block title %}Вход{% endblock %}
+{% block heading %}Вход{% endblock %}
+{% block submit %}Войти{% endblock %}
+{% block after %}
+<p><a href="{% url 'signup' %}">Создать аккаунт</a></p>
+<a href="{% url 'password_reset' %}">Забыли пароль?</a>
 {% endblock %}

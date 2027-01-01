@@ -1,41 +1,30 @@
-{% extends 'base.html' %}
-
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
 {% block content %}
-<div class="container">
-            <div class="main-event-inner">
-                <div class="main-event-window">
-                    <div class="main-event-info-container">
-                        {% if event.promo_image %}
-                            <img src="{{ event.promo_image.url }}" class="main-event-img" alt="{{ event.title }}">
-                        {% endif %}
-                        <div class="main-event-host-title">Организатор</div>
-                        <div class="main-event-host-description-container">
-                            {% if event.host_avatar %}
-                                <img class="main-event-host-avatar" src="{{ event.host_avatar.url }}" alt="{{ event.host_name }}">
-                            {% endif %}
-                            <div class="main-event-host-description">{{ hostname }}</div>
-                        </div>
-                        <input type="text" placeholder="Введите промокод" class="promocode">
-                        <a class="purchase-button" href="{% url 'event_registration' %}">Купить билет</a>
-                    </div>
-                </div>
-                <div class="main-event-description">
-                    <div class="description-container">
-                        <div class="description-title">{{ event.slogan }}</div>
-                        <div class="description">{{ event.description }}
-                        </div>
-                        <div class="ticket-prices">
-                            <div class="ticket-price">Стандартный билет: {{ event.base_price }} рублей</div>
-                            <div class="ticket-price">Билет c кофе: {{ ticket_coffee }} рублей</div>
-                            <div class="ticket-price">Билет с обедом: {{ ticket_dinner }} рублей</div>
-                            <div class="ticket-price">VIP билет: {{ event.vip_price }} рублей</div>
-                        </div>
-                        <div class="event-info">
-                            <div class="event-time-left">До начала мероприятия осталось: {{ start_event }}</div>
-                            <div class="event-date">Дата проведения: {{ event.starts_at|date:"d.m.Y H:i" }}</div>
-                            <div class="event-place">Место проведения: {{ event.venue }}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-{% endblock content%}
+<h1>{{ event.title }}</h1>
+<div class="grid">
+    <article>
+        {% if event.promo_image %}<img src="{{ event.promo_image.url }}" alt="">{% endif %}
+        <strong>{{ status }} · {{ event.min_age }}+</strong>
+        <p>{{ event.starts_at|date:"d.m.Y H:i" }} – {{ event.ends_at|date:"d.m.Y H:i" }} мск</p>
+        <p>{{ event.venue }}</p>
+        {% if event.slogan %}<h2>{{ event.slogan }}</h2>{% endif %}
+        {{ event.description|linebreaks }}
+        {% if event.host_avatar %}<img class="avatar" src="{{ event.host_avatar.url }}" alt="">{% endif %}
+        {% if event.host_name %}<p>Организатор · {{ event.host_name }}</p>{% endif %}
+    </article>
+    <article>
+        <h2>Билеты</h2>
+        <p>Стандартный · {{ event.base_price }} ₽</p>
+        <p>С кофе · {{ event.coffee_total_price }} ₽</p>
+        <p>С обедом · {{ event.dinner_total_price }} ₽</p>
+        <p>VIP · {{ event.vip_price }} ₽</p>
+        {% if can_register %}
+            <a class="button" href="{% url 'event_registration' %}?event={{ event.pk }}">Зарегистрироваться</a>
+        {% endif %}
+        {% if user.is_staff and perms.main.view_eventregistration %}
+            <p><a href="{% url 'event_registrations_export' event.pk %}">Скачать список участников (CSV)</a></p>
+        {% endif %}
+    </article>
+</div>
+{% endblock %}

@@ -1,42 +1,5 @@
-{% extends 'base.html' %}
-
-{% block content %}
-{% include "partials/messages.html" %}
-<form method="post" action="{% url 'event_registration' %}">
-{% csrf_token %}
-{% include "partials/form_errors.html" %}
-<div class="container">
-            <div class="account-inner">
-                <div class="account-window">
-                    <h1 class="account-title">Оплата билета</h1>
-                    <div class="input-container">
-                        <div class="input-question">Фамилия</div>
-                        {{ form.last_name }}
-                    </div>
-                    <div class="input-container">
-                        <div class="input-question">Имя</div>
-                        {{ form.first_name }}
-                    </div>
-                     <div class="input-container">
-                        <div class="input-question">Email</div>
-                        {{ form.email }}
-                    </div>
-                    <div class="input-container">
-                        <div class="input-question">Событие</div>
-                        {{ form.event }}
-                    </div>
-                    <div class="input-container">
-                        <div class="input-question">Тип билета</div>
-                        {{ form.ticket_type }}
-                    </div>
-                    <div class="pay-button-container">
-                    <div class="pay-button">
-                        <button type="submit" class="my-events-button">Оплатить</button>
-                    </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-</form>
-{% endblock content%}
+{% extends "form.html" %}
+{% block title %}Регистрация на событие{% endblock %}
+{% block heading %}Регистрация на событие{% endblock %}
+{% block submit %}Зарегистрироваться{% endblock %}
+{% block before %}<p>Билет придёт на указанную почту. Оплата на сайте не проводится.</p>{% endblock %}

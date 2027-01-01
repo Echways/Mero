@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="panel">
+    <h1>{% block heading %}{% endblock %}</h1>
+    {% block before %}{% endblock %}
+    {% if form %}
+        <form method="post">
+            {% csrf_token %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            {{ form.as_div }}
+            <button>{% block submit %}Сохранить{% endblock %}</button>
+        </form>
+    {% endif %}
+    {% block after %}{% endblock %}
+</article>
+{% endblock %}

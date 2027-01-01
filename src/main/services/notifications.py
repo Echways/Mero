@@ -16,4 +16,4 @@ def send_ticket_email(registration):
     if event.ticket_image and event.ticket_image.name:
         email.attach_file(event.ticket_image.path)
 
-    email.send(fail_silently=False)
+    return email.send()

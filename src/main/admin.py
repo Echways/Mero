@@ -28,12 +28,18 @@ class EventRegistrationAdmin(admin.ModelAdmin):
     search_fields = ("last_name", "first_name", "email", "event__title")
 
 
-userfields = list(UserAdmin.fieldsets)
-userfields[1] = (
-    "Личная информация",
-    {"fields": ("first_name", "last_name", "middle_name", "email", "mobile_phone")},
-)
-UserAdmin.fieldsets = tuple(userfields)
+base_fieldsets = UserAdmin.fieldsets or ()
+
+
+class NewUserAdmin(UserAdmin):
+    fieldsets = (
+        base_fieldsets[0],
+        (
+            "Личная информация",
+            {"fields": ("first_name", "last_name", "middle_name", "email", "mobile_phone")},
+        ),
+        *base_fieldsets[2:],
+    )
 
 
 @admin.register(EventVideo)
@@ -42,4 +48,4 @@ class EventVideoAdmin(admin.ModelAdmin):
 
 
 admin.site.register(Event, EventAdmin)
-admin.site.register(NewUser, UserAdmin)
+admin.site.register(NewUser, NewUserAdmin)

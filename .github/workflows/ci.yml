@@ -37,7 +37,7 @@ jobs:
 
       - name: Lint
         run: |
-          make lint
+          make lint typecheck
 
       - name: Tests
         env:

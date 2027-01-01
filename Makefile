@@ -49,7 +49,11 @@ lint:
 format:
 	uv run --locked black .
 
-check: lint test
+.PHONY: typecheck
+typecheck:
+	PYTHONPATH=src:tests DJANGO_SETTINGS_MODULE=test_settings uv run --locked mypy src
+
+check: lint typecheck test
 
 clean:
 	find src tests -name "__pycache__" -type d -prune -exec rm -rf {} +
