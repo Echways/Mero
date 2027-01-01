@@ -1,5 +1,5 @@
 MANAGE := uv run --locked python src/manage.py
-DEV := LOCAL_UID=$(shell id -u) LOCAL_GID=$(shell id -g) docker compose --project-directory . -p mero -f deploy/compose.yml
+DEV := LOCAL_UID=$(shell id -u) LOCAL_GID=$(shell id -g) docker compose --project-directory . -p mero-dev -f deploy/compose.yml
 PROD := docker compose --project-directory . -p mero-prod -f deploy/compose.prod.yml
 
 .PHONY: help install install-dev makemigrations migrate run test lint format check clean
@@ -15,8 +15,9 @@ help:
 	@echo "  run               Run dev server"
 	@echo "  test              Run tests"
 	@echo "  lint              Run ruff"
+	@echo "  typecheck         Run mypy"
 	@echo "  format            Run black"
-	@echo "  check             Run lint + tests"
+	@echo "  check             Run lint, type checks and tests"
 	@echo "  docker-up         Start docker compose"
 	@echo "  docker-down       Stop docker compose"
 	@echo "  docker-makemigrations  Create migrations inside web container"
